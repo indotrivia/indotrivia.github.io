@@ -33,6 +33,7 @@ button.ok{background:var(--ok)}button.no{background:var(--no)}
 <main id="app"></main>
 <script>
 let WAKTU = 90, nyawa = 3;
+const QUIZ_PAGE_URL = 'https://www.indotrivia.web.id/p/indo-trivia-quiz.html';
 const LULUS = 7;
 const hati = () => '❤️'.repeat(nyawa) + '🤍'.repeat(3 - nyawa);
 // [kategori, pertanyaan, [pilihan], indeks jawaban benar, penjelasan]
@@ -209,11 +210,29 @@ function selesai(){
   if (lulus && lv < 10) { const n = document.createElement('button'); n.className = 'main'; n.textContent = 'Lanjut ke Level ' + (lv + 1); n.onclick = () => { lv++; awal(); }; app.querySelector('h2').after(n); }
   const bagi = document.getElementById('s');
   bagi.onclick = async () => {
-    const teks = `Skor saya di Kuis Nusantara Level ${lv}: ${skor}/${soal.length}. Bisa kalahkan?`;
+    const pesan = `Skor saya di Kuis Nusantara Level ${lv}: ${skor}/${soal.length}. Bisa kalahkan?`;
+    const teksSalin = `${pesan}\n\nMainkan kuisnya: ${QUIZ_PAGE_URL}`;
     try {
-      if(navigator.share) await navigator.share({text: teks});
-      else { await navigator.clipboard.writeText(teks); bagi.textContent = 'Skor disalin'; }
-    } catch(e) { if(e.name !== 'AbortError') bagi.textContent = teks; }
+      if (navigator.share) {
+        await navigator.share({
+          title: 'Hasil Kuis Nusantara',
+          text: pesan,
+          url: QUIZ_PAGE_URL
+        });
+      } else {
+        await navigator.clipboard.writeText(teksSalin);
+        bagi.textContent = 'Hasil dan tautan disalin';
+      }
+    } catch (e) {
+      if (e.name !== 'AbortError') {
+        try {
+          await navigator.clipboard.writeText(teksSalin);
+          bagi.textContent = 'Hasil dan tautan disalin';
+        } catch (_) {
+          window.prompt('Salin hasil dan tautan kuis ini:', teksSalin);
+        }
+      }
+    }
   };
 }
 awal();
