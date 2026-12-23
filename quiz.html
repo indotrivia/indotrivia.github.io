@@ -20,7 +20,8 @@ aside{text-align:center}aside img{width:100%;background:#fff;border-radius:8px;p
 .mute{width:auto;margin:8px 0 0;padding:5px 10px;font-size:12px;text-align:center}
 .kuis{font-weight:700;font-size:13px;letter-spacing:.5em;text-indent:.5em;margin-top:2px;color:var(--accent)}
 .info{list-style:none;margin:14px 0 6px;padding:0}
-.info li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.info{font-size:13px;line-height:1.35}
+.info li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
 .info li span{color:var(--accent);opacity:.9}.info li b{text-align:right}
 .lv{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 .lv button{margin:0;padding:6px 0;text-align:center;font-size:13px;line-height:1.25}
@@ -246,7 +247,7 @@ let i, skor, akhir, jam, salah;
 function awal(){
   if (hariIni() !== HARI) { location.reload(); return; }
   WAKTU = 90 + (lv - 1) * 15; nyawa = 3; side();
-  app.innerHTML = `<h1>Kuis Nusantara</h1><h2>Level ${lv}</h2><ul class="info">${ADMIN && setInfo ? `<li><span>Set soal</span><b>${setInfo}</b></li>` : ''}${setInfo ? `<li><span>Soal diperbarui dalam</span><b>${sisaHari()}</b></li>` : ''}<li><span>Jumlah pertanyaan</span><b>${LEVELS[lv - 1].length}</b></li><li><span>Waktu</span><b>${WAKTU} detik</b></li><li><span>Nyawa</span><b>3</b></li><li><span>Tingkat</span><b>${lv <= 3 ? 'Mudah' : lv <= 7 ? 'Sedang' : 'Sulit'}</b></li><li><span>Topik</span><b>Indonesia dan dunia</b></li><li><span>Syarat lulus</span><b>Jawab semua soal, nyawa masih tersisa</b></li><li><span>Skor terbaik</span><b>${skorLv[lv] === undefined ? '-' : skorLv[lv] + '/10'}</b></li></ul>${riwayatHtml()}<button class="main" id="m">Mulai</button>`;
+  app.innerHTML = `<h1>Kuis Nusantara</h1><h2>Level ${lv}</h2><ul class="info">${ADMIN && setInfo ? `<li><span>Set soal</span><b>${setInfo}</b></li>` : ''}<li><span>Jumlah pertanyaan</span><b>${LEVELS[lv - 1].length}</b></li><li><span>Waktu</span><b>${WAKTU} detik</b></li><li><span>Nyawa</span><b>3</b></li><li><span>Tingkat</span><b>${lv <= 3 ? 'Mudah' : lv <= 7 ? 'Sedang' : 'Sulit'}</b></li><li><span>Topik</span><b>Indonesia dan dunia</b></li><li><span>Syarat lulus</span><b>Jawab semua soal, nyawa masih tersisa</b></li><li><span>Skor terbaik</span><b>${skorLv[lv] === undefined ? '-' : skorLv[lv] + '/10'}</b></li>${setInfo ? `<li><span>Soal diperbarui dalam</span><b>${sisaHari()}</b></li>` : ''}</ul>${riwayatHtml()}<button class="main" id="m">Mulai</button>`;
   soal = LEVELS[lv - 1];
   document.getElementById('m').onclick = () => {
     i = 0; skor = 0; nyawa = 3; salah = []; akhir = Date.now() + WAKTU*1000;
@@ -279,7 +280,7 @@ function selesai(){
   const lulus = nyawa > 0 && skor >= LULUS;
   sfx(lulus ? 'menang' : 'salah');
   app.innerHTML = `<h1>${skor} dari ${soal.length}</h1><h2>${lulus ? 'Selamat, kamu lulus Level ' + lv + '!' : 'Belum lulus. Coba sekali lagi!'}</h2><button class="main" id="u">Main lagi</button><button id="s">Bagikan skor</button>` +
-    (salah.length ? '<h2>Pelajari lagi</h2>' + salah.map(s => `<p><b>${s[1]}</b><br>${s[2][s[3]]}. ${s[4]} <a style="color:var(--accent)" href="${s[5]}" target="_blank" rel="noopener">Baca selengkapnya</a></p>`).join('') : '');
+    (salah.length ? '<h2>Pelajari lagi</h2>' + salah.map(s => `<p><b>${s[1]}</b><br>${s[2][s[3]]}. ${s[4]} <a style="color:var(--accent)" href="${s[5]}" target="_blank" rel="noopener">${/\/\d{4}\//.test(s[5]) ? 'Baca selengkapnya' : 'Jelajahi Indo Trivia'}</a></p>`).join('') : '');
   document.getElementById('u').onclick = awal;
   if (lulus && !done.includes(lv)) done.push(lv);
   riwayat.push({ l: lv, s: skor, ok: lulus, t: Date.now(), set: idSet });
